@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maria | SaaS Ambiental</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Maria</h1>
+      <p>
+        Plataforma SaaS ambiental para conectar hogares, colaboradores recuperadores y
+        empresas de servicios públicos.
+      </p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1) Solicitud de recogida desde casa</h2>
+        <form id="pickup-form">
+          <label>
+            Nombre del usuario
+            <input type="text" id="userName" required />
+          </label>
+
+          <label>
+            Dirección
+            <input type="text" id="address" required />
+          </label>
+
+          <label>
+            Empresa de servicios
+            <select id="utilityCompany" required>
+              <option value="">Selecciona una opción</option>
+              <option>EnergíaPlus</option>
+              <option>AquaCiudad</option>
+              <option>Alcantarillado Verde</option>
+            </select>
+          </label>
+
+          <label>
+            Material aprovechable
+            <select id="materialType" required>
+              <option value="">Selecciona material</option>
+              <option>Cartón</option>
+              <option>Latas</option>
+              <option>Vidrio</option>
+              <option>Plástico</option>
+              <option>Mixto</option>
+            </select>
+          </label>
+
+          <label>
+            Peso estimado (kg)
+            <input type="number" id="weightKg" min="1" step="0.1" required />
+          </label>
+
+          <button type="submit">Crear solicitud</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>2) Panel del colaborador recuperador</h2>
+        <p>Selecciona solicitudes pendientes y agrégalas a la ruta de recolección.</p>
+        <ul id="pending-list" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>3) Integración con empresa de servicios</h2>
+        <p>
+          La empresa recibe notificaciones de material recuperado y reporta el valor deducible
+          para la factura de servicios públicos aplicada al pago del kit solar.
+        </p>
+        <ul id="accepted-list" class="list"></ul>
+      </section>
+
+      <section class="card metrics">
+        <h2>Indicadores de impacto (Maria)</h2>
+        <div id="dashboard"></div>
+      </section>
+    </main>
+
+    <template id="pending-item-template">
+      <li>
+        <div>
+          <strong class="material"></strong>
+          <p class="details"></p>
+        </div>
+        <button class="accept-btn">Aceptar ruta</button>
+      </li>
+    </template>
+
+    <template id="accepted-item-template">
+      <li>
+        <div>
+          <strong class="material"></strong>
+          <p class="details"></p>
+        </div>
+        <form class="utility-form">
+          <label>
+            Valor recuperado ($)
+            <input type="number" class="recovered-value" min="0" step="100" required />
+          </label>
+          <label>
+            Saldo obligación kit solar ($)
+            <input type="number" class="solar-debt" min="0" step="100" required />
+          </label>
+          <button type="submit">Notificar y aplicar deducción</button>
+        </form>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

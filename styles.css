@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light;
+  --primary: #1f7a4d;
+  --secondary: #156f90;
+  --surface: #ffffff;
+  --bg: #f1f7f3;
+  --text: #1e2a23;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: linear-gradient(110deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+main {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid #d8e6dc;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 5%);
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.55rem;
+  border-radius: 8px;
+}
+
+input,
+select {
+  border: 1px solid #b7cbc0;
+}
+
+button {
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.list li {
+  border: 1px solid #dce9e1;
+  border-radius: 10px;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.list p {
+  margin: 0.25rem 0 0;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.metric {
+  background: #eef8f2;
+  border-radius: 8px;
+  padding: 0.75rem;
+  border: 1px solid #cae2d3;
+}
+
+.metric strong {
+  display: block;
+  font-size: 1.2rem;
+  margin-top: 0.3rem;
+}
